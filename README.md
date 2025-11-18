@@ -17,10 +17,12 @@ An intelligent voice agent that filters filler words to prevent false interrupti
 
 ## 🏗️ Architecture
 
+```
 VAD (Silero) → STT (Deepgram) → Filler Filter → LLM (Groq) → TTS (Deepgram)
-↓
-✅ Valid: Interrupt agent
-❌ Filler: Continue speaking
+                                      ↓
+                         ✅ Valid: Interrupt agent
+                         ❌ Filler: Continue speaking
+```
 
 **Tech Stack:**
 - **LLM:** Groq (llama-3.1-8b-instant)
@@ -30,11 +32,13 @@ VAD (Silero) → STT (Deepgram) → Filler Filter → LLM (Groq) → TTS (Deepgr
 
 ## 📁 Project Structure
 
+```
 examples/
 └── voice_agents/
-├── intelligent_interrupted_agent.py # Main agent code
-├── filler_filter.py # Filler word filter module
-└── .env # Configuration (create this)
+    ├── intelligent_interrupted_agent.py   # Main agent code
+    ├── filler_filter.py                    # Filler word filter module
+    └── .env                                # Configuration (create this)
+```
 
 ## 🚀 Quick Start
 
@@ -47,30 +51,34 @@ examples/
 
 ### 1. Install Dependencies
 
+```
 pip install livekit-agents livekit-plugins-groq livekit-plugins-deepgram livekit-plugins-silero python-dotenv
+```
 
 ### 2. Configure Environment
 
 Create a `.env` file in the `examples/voice_agents/` directory:
 
-LiveKit Cloud
+```
+# LiveKit Cloud
 LIVEKIT_URL=wss://your-project.livekit.cloud
 LIVEKIT_API_KEY=your-api-key
 LIVEKIT_API_SECRET=your-api-secret
 
-API Keys
+# API Keys
 GROQ_API_KEY=your-groq-key
 DEEPGRAM_API_KEY=your-deepgram-key
 
-Models
+# Models
 LLM_MODEL=llama-3.1-8b-instant
 STT_MODEL=nova-2
 TTS_MODEL=aura-asteria-en
 
-Filler Filter Settings
+# Filler Filter Settings
 IGNORED_WORDS=uh,umm,hmm,haan,um,er,ah
 MIN_CONFIDENCE=0.6
 FALSE_INTERRUPTION_TIMEOUT=1.0
+```
 
 **Get your API keys:**
 - LiveKit: [cloud.livekit.io](https://cloud.livekit.io)
@@ -79,13 +87,17 @@ FALSE_INTERRUPTION_TIMEOUT=1.0
 
 ### 3. Run the Agent
 
+```
 cd examples/voice_agents
 python intelligent_interrupted_agent.py dev
+```
 
 Wait for:
+```
 ✓ AgentSession created successfully
 ✓ Agent started successfully
-🎧 Ready to interact with BONUS features
+🎧 Ready to interact with BONUS features!
+```
 
 ### 4. Connect and Test
 
@@ -99,27 +111,35 @@ Wait for:
 ### Test Script
 
 **Test 1: Filler Blocking**
+```
 YOU: "Hello, tell me about space"
 AGENT: [starts responding]
 YOU (while agent speaking): "umm"
 EXPECTED: Agent continues speaking
+```
 
 **Test 2: Valid Interruption**
+```
 YOU: "Explain quantum physics"
 AGENT: [starts explaining]
 YOU (while agent speaking): "stop"
 EXPECTED: Agent stops immediately
+```
 
 **Test 3: Mixed Input**
+```
 YOU: "What's the weather?"
 AGENT: [starts responding]
 YOU (while agent speaking): "umm wait stop"
 EXPECTED: Agent stops (contains non-filler words)
+```
 
 **Test 4: Filler When Quiet**
+```
 AGENT: [finished speaking, quiet]
 YOU: "umm"
 EXPECTED: Agent responds to you
+```
 
 ## 🔧 Configuration Options
 
